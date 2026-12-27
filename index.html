@@ -1,0 +1,119 @@
+<!doctype html><html lang="ur"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gaari Driving School — Driving Seekhein (Sample)</title>
+<meta name="description" content="Driving school sample website — package picker, lesson schedule, WhatsApp booking.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:'Segoe UI',Arial,sans-serif;background:#101418;color:#f2f5f7;overflow-x:hidden}
+.wrap{max-width:1120px;margin:auto;padding:0 18px}a{color:inherit}
+.top{position:sticky;top:0;z-index:20;background:rgba(16,20,24,.94);backdrop-filter:blur(8px);border-bottom:3px dashed #f7c948}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:12px 18px;gap:10px}
+.logo{font-weight:900;font-size:21px}.logo span{color:#f7c948}
+.btn{display:inline-block;background:#f7c948;color:#191204;padding:14px 24px;border-radius:12px;font-weight:900;text-decoration:none;border:0;cursor:pointer;min-height:48px;transition:.2s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 14px 30px #f7c94844}.btn.dark{background:#232b33;color:#f7c948;border:1px solid #f7c948}
+.hero{position:relative;padding:70px 0 0;overflow:hidden;background:linear-gradient(180deg,#1a2531,#101418 72%)}
+.hero h1{font-size:clamp(40px,7.5vw,76px);line-height:1.03;margin:12px 0;max-width:760px}h1 span{color:#f7c948}
+.hero p{line-height:1.75;font-size:17px;max-width:600px;color:#c7d3dd}
+.sample{background:#f7c948;color:#191204;font-size:11px;font-weight:900;padding:3px 9px;border-radius:99px;vertical-align:middle}
+.sign{display:inline-block;background:#0a7a42;color:#fff;border:3px solid #fff;border-radius:12px;padding:9px 18px;font-weight:900;transform:rotate(-2deg);box-shadow:0 12px 26px #0008}
+.roadScene{margin-top:52px;height:210px;position:relative;background:linear-gradient(180deg,transparent 0 34%,#2a3138 34%);overflow:hidden}
+.road{position:absolute;left:-10%;right:-10%;bottom:-40px;height:190px;background:#23282e;transform:perspective(420px) rotateX(58deg);transform-origin:bottom}
+.road:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:14px;margin-left:-7px;
+background:repeating-linear-gradient(180deg,#f7c948 0 46px,transparent 46px 92px);animation:drive .55s linear infinite}
+@keyframes drive{to{background-position:0 92px}}
+.car{position:absolute;bottom:26px;left:8%;font-size:92px;animation:carMove 7s ease-in-out infinite alternate;filter:drop-shadow(0 18px 18px #000a)}
+@keyframes carMove{from{transform:translateX(0) scaleX(-1)}to{transform:translateX(46vw) scaleX(-1) translateY(-6px)}}
+.lamp{position:absolute;bottom:120px;font-size:34px;animation:float 4s ease-in-out infinite alternate}
+@keyframes float{from{transform:translateY(0)}to{transform:translateY(-10px)}}
+.marq{background:#f7c948;color:#191204;overflow:hidden;white-space:nowrap;padding:11px 0;font-weight:900}
+.marq div{display:inline-block;animation:mq 20s linear infinite}@keyframes mq{to{transform:translateX(-50%)}}
+section{padding:62px 0}h2{font-size:clamp(28px,4.5vw,44px);margin:0 0 8px}h2 span{color:#f7c948}.sub{line-height:1.7;color:#c7d3dd;max-width:700px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}
+.pkg{background:linear-gradient(165deg,#1e2831,#141a20);border:1px solid #f7c94844;border-radius:20px;padding:26px;cursor:pointer;transition:.3s;transform-style:preserve-3d;position:relative}
+.pkg:hover{border-color:#f7c948;box-shadow:0 24px 48px #000a}.pkg.on{border:2px solid #f7c948}
+.pkg .ic{font-size:40px}.pkg p,.pkg li{color:#c7d3dd;line-height:1.6;font-size:14px}
+.price{font-size:27px;color:#f7c948;font-weight:900}
+.badge{position:absolute;top:-13px;right:18px;background:#e63946;color:#fff;font-size:12px;font-weight:900;padding:5px 12px;border-radius:99px;transform:rotate(3deg)}
+.panel{background:#fff;color:#17202a;border-radius:24px;padding:30px;display:grid;grid-template-columns:1.15fr .85fr;gap:28px;box-shadow:0 30px 60px #0009}
+.days{display:flex;flex-wrap:wrap;gap:9px;margin:10px 0 4px}
+.day,.slot{padding:13px 17px;border:2px solid #d4dde5;border-radius:12px;background:#f6f9fb;font-weight:800;cursor:pointer;min-height:50px;font-size:15px}
+.day.on,.slot.on{background:#f7c948;border-color:#191204}
+label{font-weight:800;display:block;margin:16px 0 7px}
+input,select,textarea{width:100%;padding:14px;border:2px solid #d4dde5;border-radius:12px;font-size:16px;min-height:48px;background:#fff}
+.slip{background:#17202a;color:#eef4f8;border-top:8px dashed #f7c948;border-radius:16px;padding:22px;line-height:1.9;height:fit-content;position:sticky;top:84px}
+.slip b{color:#f7c948}.reveal{opacity:0;transform:translateY(32px);transition:.8s}.reveal.in{opacity:1;transform:none}
+footer{border-top:3px dashed #f7c94855;text-align:center;padding:36px 18px;line-height:1.8;color:#c7d3dd}
+.wa{position:fixed;right:16px;bottom:16px;z-index:30;background:#25d366;color:#06351a;font-weight:900;padding:15px 20px;border-radius:999px;text-decoration:none;box-shadow:0 14px 30px #000a}
+@media(max-width:900px){.grid,.panel{grid-template-columns:1fr}.car{font-size:64px}.slip{position:static}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style></head><body>
+<header class="top"><div class="wrap"><div class="logo">🚗 GAARI <span>Driving School</span></div><a class="btn" href="#book">Lesson Book Karein</a></div></header>
+<div class="hero"><div class="wrap">
+<span class="sign">🛣️ LICENSE KI TAYYARI BHI</span> <span class="sample">SAMPLE WEBSITE</span>
+<h1>Gaari chalana<br><span>aitmaad</span> ke saath seekhein</h1>
+<p>Mahir ustaad, dual-control gaari, traffic rules aur parking ki mukammal practice. Package chunein, din aur waqt set karein, booking WhatsApp par bhejein.</p>
+<a class="btn" href="#packages">Package Chunein</a> <a class="btn dark" href="#schedule">Waqt Dekhein</a>
+</div>
+<div class="roadScene"><div class="road"></div><div class="lamp" style="left:12%">🚦</div><div class="lamp" style="right:14%;animation-delay:1.2s">🪧</div><div class="car">🚙</div></div></div>
+<div class="marq"><div>🚗 MANUAL + AUTOMATIC • 🅿️ PARKING PRACTICE • 🚦 TRAFFIC RULES • 📋 LICENSE TEST TAYYARI • 🚗 MANUAL + AUTOMATIC • 🅿️ PARKING PRACTICE • 🚦 TRAFFIC RULES • 📋 LICENSE TEST TAYYARI •&nbsp;</div></div>
+<section id="packages"><div class="wrap reveal"><h2>Package <span>chunein</span></h2>
+<p class="sub">Card dabayein — schedule aur booking slip usi package se bhar jayegi. Qeematein Sample hain.</p>
+<div class="grid" id="pkgGrid"></div></div></section>
+<section id="schedule" style="background:#141a20"><div class="wrap reveal"><h2>Lesson ka <span>din aur waqt</span></h2>
+<p class="sub">Din aur time slot dabayein. Haftay mein jitne din chuneinge, course utni jaldi khatam hoga — andaza neeche slip mein.</p>
+<div class="panel"><div>
+<label>Kaunse din ayenge? (ek se zyada chun sakte hain)</label><div class="days" id="days"></div>
+<label>Time slot</label><div class="days" id="slots"></div>
+<label>Gaari ki qisam</label><select id="carType"><option>Manual gaari</option><option>Automatic gaari</option><option>Dono seekhni hain</option></select>
+<label>Pick &amp; drop chahiye?</label><select id="pickup"><option value="0">Nahi, khud aunga/aungi</option><option value="3000">Han — ghar se pick &amp; drop (+ Rs 3,000 Sample)</option></select>
+</div><div class="slip" id="schedSlip"></div></div></div></section>
+<section id="book"><div class="wrap reveal"><h2>Booking <span>bhejein</span></h2>
+<p class="sub">Submit par package, din aur waqt ke saath booking WhatsApp par jayegi. Payment JazzCash / Easypaisa / Cash.</p>
+<div class="panel"><form id="form">
+<label>Aapka naam</label><input id="name" required placeholder="Masalan: Usman Tariq">
+<label>Mobile / WhatsApp number</label><input id="phone" required inputmode="tel" placeholder="03XX-XXXXXXX">
+<label>Shuru karne ki date</label><input id="date" type="date" required>
+<label>Note</label><textarea id="note" rows="3" placeholder="Pehle kabhi gaari nahi chalayi, license bhi chahiye..."></textarea>
+<br><button class="btn" type="submit" style="width:100%">WhatsApp Par Booking Bhejein 🚗</button>
+</form><div class="slip" id="bookSlip"></div></div></div></section>
+<footer>Gaari Driving School <span class="sample">SAMPLE</span><br>Pakistan • WhatsApp: 0305 8545286 • JazzCash / Easypaisa / Cash<br>Qeematein Sample hain — asal rate client lagayega.</footer>
+<a class="wa" href="https://wa.me/923058545286?text=Assalamualaikum!%20Driving%20lesson%20ki%20maloomat%20chahiye." target="_blank" rel="noopener">WhatsApp Karein</a>
+<script>
+/* ===== CLIENT SETTINGS / CONFIG — sirf yahan se badlein ===== */
+const CONFIG={
+ business:"Gaari Driving School",
+ whatsapp:"923058545286",
+ packages:[
+  {name:"Starter Package",icon:"🌱",lessons:10,price:15000,desc:"Bilkul naye seekhne walon ke liye.",feats:["10 lessons (45 min har)","Steering, gear, brake control","Khali road par practice"]},
+  {name:"License Ready Package",icon:"📋",lessons:20,price:26000,badge:"POPULAR",desc:"Test pass karne ki mukammal tayyari.",feats:["20 lessons (45 min har)","Parking + reverse + U-turn","Traffic rules + test mock"]},
+  {name:"Refresher Package",icon:"🔁",lessons:6,price:10000,desc:"Gaari ati hai, aitmaad chahiye.",feats:["6 lessons (45 min har)","Rush wali road practice","Highway driving tips"]}
+ ],
+ days:["Peer (Mon)","Mangal (Tue)","Budh (Wed)","Jumerat (Thu)","Jumma (Fri)","Hafta (Sat)","Itwaar (Sun)"],
+ slots:["Subah 7–8","Subah 9–10","Dopahar 12–1","Shaam 4–5","Shaam 6–7"]};
+/* ===== CONFIG KHATAM ===== */
+const $=id=>document.getElementById(id),fmt=n=>"Rs "+n.toLocaleString("en-PK");
+let sel=1,slot=CONFIG.slots[1];const chosenDays=new Set([0,2,4]);
+$("pkgGrid").innerHTML=CONFIG.packages.map((p,i)=>`<article class="pkg tilt" data-i="${i}">${p.badge?`<span class="badge">${p.badge}</span>`:""}<div class="ic">${p.icon}</div><h3>${p.name}</h3><p>${p.desc}</p><ul>${p.feats.map(f=>"<li>"+f+"</li>").join("")}</ul><div class="price">${fmt(p.price)} <span class="sample">SAMPLE</span></div><p>${p.lessons} lessons • per lesson ${fmt(Math.round(p.price/p.lessons))}</p></article>`).join("");
+$("days").innerHTML=CONFIG.days.map(d=>`<button type="button" class="day" data-d="${d}">${d}</button>`).join("");
+$("slots").innerHTML=CONFIG.slots.map(s=>`<button type="button" class="slot" data-s="${s}">${s}</button>`).join("");
+function render(){
+ document.querySelectorAll(".pkg").forEach((c,i)=>c.classList.toggle("on",i===sel));
+ document.querySelectorAll(".day").forEach(c=>c.classList.toggle("on",chosenDays.has(CONFIG.days.indexOf(c.dataset.d))));
+ document.querySelectorAll(".slot").forEach(c=>c.classList.toggle("on",c.dataset.s===slot));
+ const p=CONFIG.packages[sel],perWeek=Math.max(chosenDays.size,1);
+ const weeks=Math.ceil(p.lessons/perWeek),total=p.price+ +$("pickup").value;
+ const dayNames=[...chosenDays].sort().map(i=>CONFIG.days[i]).join(", ")||"Koi din nahi chuna";
+ $("schedSlip").innerHTML=`<b>🗓️ SCHEDULE SLIP (Sample)</b><br>Package: <b>${p.name}</b> (${p.lessons} lessons)<br>Din: ${dayNames}<br>Waqt: <b>${slot}</b><br>Gaari: ${$("carType").value}<br>Course khatam: andazan <b>${weeks} haftay</b> mein<br>—————————<br>Total: <b>${fmt(total)}</b>`;
+ $("bookSlip").innerHTML=`<b>🚗 BOOKING SLIP (Sample)</b><br>Naam: ${$("name").value||"—"}<br>Mobile: ${$("phone").value||"—"}<br>Shuru date: ${$("date").value||"—"}<br>Package: <b>${p.name}</b><br>Din: ${dayNames}<br>Waqt: ${slot} • ${$("carType").value}<br>Total: <b>${fmt(total)}</b>`;
+ return{p,dayNames,total};}
+document.querySelectorAll(".pkg").forEach(c=>{c.onclick=()=>{sel=+c.dataset.i;render();document.getElementById("schedule").scrollIntoView({behavior:"smooth"});};
+ c.addEventListener("pointermove",e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(700px) rotateY(${x*8}deg) rotateX(${-y*8}deg) translateY(-4px)`;});
+ c.addEventListener("pointerleave",()=>c.style.transform="");});
+document.querySelectorAll(".day").forEach(c=>c.onclick=()=>{const i=CONFIG.days.indexOf(c.dataset.d);chosenDays.has(i)?chosenDays.delete(i):chosenDays.add(i);render();});
+document.querySelectorAll(".slot").forEach(c=>c.onclick=()=>{slot=c.dataset.s;render();});
+["carType","pickup","name","phone","date","note"].forEach(id=>$(id).addEventListener("input",render));
+$("form").onsubmit=e=>{e.preventDefault();const t=render();
+ const msg=`Assalamualaikum! ${CONFIG.business} booking:%0ANaam: ${encodeURIComponent($("name").value)}%0AMobile: ${encodeURIComponent($("phone").value)}%0AShuru date: ${$("date").value}%0APackage: ${encodeURIComponent(t.p.name)} (${t.p.lessons} lessons)%0ADin: ${encodeURIComponent(t.dayNames)}%0AWaqt: ${encodeURIComponent(slot)}%0AGaari: ${encodeURIComponent($("carType").value)}%0ATotal (Sample): ${fmt(t.total)}%0ANote: ${encodeURIComponent($("note").value||"-")}`;
+ window.open(`https://wa.me/${CONFIG.whatsapp}?text=${msg}`,"_blank");};
+const io=new IntersectionObserver(es=>es.forEach(x=>x.isIntersecting&&x.target.classList.add("in")),{threshold:.12});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+render();
+</script></body></html>
